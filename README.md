@@ -2,12 +2,13 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 22.23.4 or a newer patched Node 22 release and npm. The minimum
+version includes the fix for CVE-2026-111497. With nvm:
 
 ```bash
+nvm install
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -25,6 +26,18 @@ You can check out [the Next.js GitHub repository](https://github.com/zeit/next.j
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy the frontend with `npm run build` on Vercel's Node.js `22.x` runtime.
+Vercel manages the runtime's patch version; rebuilding creates a new deployment,
+and existing deployments retain their selected Node major until replaced.
+Verify a preview's `/` redirect and `/character/new` page before promoting it.
+
+Run `npm run lint` and `npm run build` locally before deployment. The project uses
+Next.js 14.2.35 and Dart Sass (`sass`) for both global SCSS and styled-jsx through
+`@styled-jsx/plugin-sass`; do not restore the obsolete native `node-sass` plugin.
+
+`Dockerfile`, `docker-compose.yml`, and the `*-server` npm scripts are legacy image
+server tooling. Their `image-server/` source was removed from this repository;
+they are not the frontend's Vercel deployment path. The retained Docker base is
+pinned to patched Node.js 22.23.4 by digest.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
